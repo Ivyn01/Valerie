@@ -6,7 +6,7 @@ AC="/sys/class/power_supply/ADP0/online"
 LOW_THRESHOLD=30
 CRITICAL_THRESHOLD=20
 EMERGENCY_THRESHOLD=10
-CHARGE_LIMIT=60
+CHARGE_LIMIT=80
 
 read_battery() {
     cat "$BATTERY/capacity"
