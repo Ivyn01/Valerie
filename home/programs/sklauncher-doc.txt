@@ -1,0 +1,213 @@
+SKLauncher — Adding a Java Runtime for an Older Minecraft Version
+=========================================================================
+
+Purpose
+-------
+This document describes how to add another Java version to the Nix/Home
+Manager SKLauncher setup without replacing or changing the Java runtimes
+already configured.
+
+Current design
+--------------
+- SKLauncher itself uses the system Java 21 + JavaFX.
+- Minecraft versions use their own per-installation Java executable.
+- Minecraft must NOT be pointed directly at a Nix store Java executable,
+  because Minecraft may try to change its permissions and the Nix store is
+  read-only.
+- Therefore every Minecraft runtime gets a writable wrapper ("shim") in:
+    ~/.local/bin/
+- The real JDK remains managed by Nix.
+
+Example existing runtime:
+    pkgs.jdk25
+        |
+        v
+    ~/.local/bin/minecraft-java25
+        |
+        v
+    Minecraft 26.2
+
+Adding a new runtime (example: Java 17)
+---------------------------------------
+
+1. Add the JDK to sklauncher.nix
+   --------------------------------
+   In the `let` section, alongside the existing Minecraft JDK:
+
+       minecraftJdk17 = pkgs.jdk17;
+
+   Do NOT replace `minecraftJdk25`. Multiple runtimes can coexist.
+
+2. Add a writable Java-17 shim
+   ----------------------------
+   In the same `let` section, alongside the existing shim:
+
+       minecraftJava17Shim = pkgs.writeShellScript "minecraft-java17" ''
+         exec ${minecraftJdk17}/bin/java "$@"
+       '';
+
+   The name should include the Java version so it is obvious what runtime
+   it represents.
+
+3. IMPORTANT: install the shim into ~/.local/bin
+   -----------------------------------------------
+   This is the commonly missed step.
+
+   Add another Home Manager activation block alongside the existing
+   Java-25 shim installation:
+
+       home.activation.minecraftJava17Shim =
+         lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+           ${pkgs.coreutils}/bin/install \
+             -Dm755 \
+             ${minecraftJava17Shim} \
+             "$HOME/.local/bin/minecraft-java17"
+         '';
+
+   Why use an activation copy instead of a normal Home Manager symlink?
+   Because Minecraft may try to chmod its selected Java executable.
+   A symlink into /nix/store would still lead to a read-only Nix-store file.
+   The activation step creates a real writable file in the home directory.
+
+4. Rebuild
+   --------
+       rebuild
+
+   Verify the new runtime:
+
+       ~/.local/bin/minecraft-java17 -version
+
+   Also verify that the file is writable:
+
+       test -w ~/.local/bin/minecraft-java17 && echo writable
+
+5. Configure the Minecraft installation in SKLauncher
+   ---------------------------------------------------
+   In SKLauncher:
+
+       Edit the Minecraft installation
+       -> More Options
+       -> Java Executable
+
+   Set it to:
+
+       /home/<your-user>/.local/bin/minecraft-java17
+
+   Do not change the Java executable for other Minecraft installations.
+
+6. Test
+   -----
+   Launch the Minecraft installation.
+
+   The installation should now use Java 17 while other installations continue
+   using their own runtimes.
+
+Important: do not replace Java 25
+---------------------------------
+If Java 17 is needed later, do NOT change:
+
+    minecraftJdk25 = pkgs.jdk25;
+
+to `pkgs.jdk17`.
+
+Instead, keep Java 25 and add Java 17 beside it.
+
+The resulting structure can be:
+
+    ~/.local/bin/
+    ├── minecraft-java17
+    └── minecraft-java25
+
+For example:
+
+    Minecraft 26.2
+        -> ~/.local/bin/minecraft-java25
+        -> JDK 25
+
+    Minecraft version requiring Java 17
+        -> ~/.local/bin/minecraft-java17
+        -> JDK 17
+
+Java 21
+-------
+The system Java remains:
+
+    /run/current-system/sw/bin/java
+
+This is the Java 21 + JavaFX runtime used by SKLauncher itself.
+
+For a Minecraft installation, a writable shim is preferred even for Java 21
+because Minecraft may try to change the permissions of the executable. If a
+future Minecraft version requires Java 21 and we want a dedicated Minecraft
+runtime for it, create:
+
+    minecraftJdk21 = pkgs.jdk21;
+
+    minecraftJava21Shim = pkgs.writeShellScript "minecraft-java21" ''
+      exec ${minecraftJdk21}/bin/java "$@"
+    '';
+
+and install it with the same activation pattern.
+
+Do not force Java 25 globally
+-----------------------------
+Do NOT set a global JAVA_HOME or JDK_JAVA_OPTIONS to Java 25 for Minecraft.
+
+Java selection belongs to each SKLauncher installation/profile.
+
+This allows different Minecraft versions to use different Java versions.
+
+Files involved
+--------------
+Nix configuration:
+    /etc/nixos/home/programs/sklauncher.nix
+
+Documentation:
+    /etc/nixos/home/programs/sklauncher-doc.txt
+
+SKLauncher stores the per-installation Java selection in its own launcher
+profile data under:
+
+    ~/.minecraft/launcher_profiles.json
+
+That file is application/user state and is not otherwise managed by Nix.
+
+Current reproducibility boundary
+--------------------------------
+Nix reproducibly provides:
+- SKLauncher
+- Java 21 + JavaFX
+- Java 25
+- Java runtime shims
+- GLVND runtime environment
+- GPU/offload behavior
+- desktop entry
+
+SKLauncher/Minecraft user state remains mutable:
+- launcher_profiles.json
+- worlds
+- downloaded Minecraft versions
+- libraries
+- accounts
+- other Minecraft data
+
+The only manual step on a newly reproduced machine for an existing Minecraft
+installation is to point that SKLauncher installation at the corresponding
+~/.local/bin/minecraft-javaXX shim.
+
+Checklist
+---------
+[ ] Add minecraftJdkXX = pkgs.jdkXX;
+[ ] Add minecraftJavaXXShim = pkgs.writeShellScript ...;
+[ ] Add a Home Manager activation block that copies the shim to
+    ~/.local/bin/minecraft-javaXX
+[ ] rebuild
+[ ] Verify ~/.local/bin/minecraft-javaXX -version
+[ ] Verify the shim is writable
+[ ] Set that path as the Java Executable for the appropriate SKLauncher
+    installation
+[ ] Test the game
+
+Never remove or replace an existing Java shim just because a different
+Minecraft version needs another Java version. Add the new runtime alongside
+the existing ones.

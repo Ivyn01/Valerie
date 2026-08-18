@@ -1,0 +1,108 @@
+* {
+    border: none;
+    font-family: "Symbols Nerd Font","JetBrainsMono Nerd Font Propo";
+    font-size: 13px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background: black;
+    color: white;
+    border-radius: 30px;
+}
+
+tooltip {
+    background: #121018;
+    border: 1px solid rgba(196, 181, 253, 0.65);
+    border-radius: 10px;
+    padding: 6px 9px;
+}
+
+tooltip label {
+    color: white;
+}
+
+
+#workspaces {
+    transition: none;
+    padding: 0;
+    margin: 0;
+
+}
+
+
+
+#workspaces button {
+    transition: all 200ms ease-in-out;
+    padding: 0;
+    margin: 0 2px;
+    background: transparent;
+    color: white;
+    min-width: 30px;
+
+}
+
+#workspaces button.active {
+    background: #C4B5FD;
+    color: white;
+    border-radius: 100px;
+
+    min-width: 50px;
+}
+
+
+
+#battery,
+#clock,
+#pulseaudio,
+#network {
+    background-color: #C4B5FD;
+    color: black;
+    padding: 0 5px;
+    margin: 0 5px;
+    border-radius: 10px;
+}
+
+#network {
+    min-width: 26px;
+    min-height: 20px;
+}
+
+#clock {
+    margin-left: 0;
+}
+
+#battery {
+    margin-right: 0;
+}
+
+
+#clock {
+    min-width: 40px;
+}
+
+#pulseaudio {
+    min-width: 55px;
+}
+
+#network {
+    min-width: 20px;
+}
+
+#battery {
+    min-width: 50px;
+}
+
+/* #pulseaudio {
+    background-color: #c3aad8;
+}
+
+#network {
+    background-color: #c3aad8;
+}
+
+#clock {
+    background-color: #c3aad8;
+} */

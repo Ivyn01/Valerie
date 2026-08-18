@@ -1,0 +1,415 @@
+Valerie / Luna Noir — Final Reproducibility Map
+================================================
+
+Purpose
+-------
+This document records the final reproducibility architecture of the Valerie /
+Luna Noir NixOS desktop. It is intended to live in /etc/nixos alongside the
+NixOS and Home Manager configuration, similar to sklauncher-doc.txt.
+
+The goal is that the Valerie desktop and system configuration can be recreated
+from /etc/nixos using the normal NixOS rebuild flow, without manual copying,
+linking, chmod, or service-start commands.
+
+
+1. SOURCE OF TRUTH
+------------------
+The authoritative configuration tree is:
+
+    /etc/nixos/
+    ├── flake.nix
+    ├── flake.lock
+    ├── configuration.nix
+    ├── hardware-configuration.nix
+    ├── home.nix
+    ├── regreet.css
+    ├── assets/
+    │   ├── 58.jpg
+    │   └── Luna-Noir/
+    └── home/
+        ├── config/
+        ├── hypridle.nix
+        ├── hyprlock.nix
+        ├── packages.nix
+        ├── programs/
+        ├── session.nix
+        └── starship.toml
+
+The flake.lock file pins the flake inputs used by the configuration.
+
+/etc/nixos does not need to be a Git repository for Nix reproducibility. Git is
+recommended separately for version history and backup.
+
+
+2. NIX/HOME-MANAGER MANAGED DESKTOP CONFIGURATION
+---------------------------------------------------
+
+Hyprland
+~~~~~~~~
+Managed files:
+
+    ~/.config/hypr/hyprland.lua
+    ~/.config/hypr/hyprpaper.conf
+    ~/.config/hypr/hyprlock.conf
+    ~/.config/hypr/scripts/battery-monitor.sh
+    ~/.config/hypr/scripts/brightness.sh
+    ~/.config/hypr/scripts/keyboard-layout.sh
+    ~/.config/hypr/scripts/mic.sh
+    ~/.config/hypr/scripts/screenshot.sh
+    ~/.config/hypr/scripts/startup.sh
+    ~/.config/hypr/scripts/volume.sh
+    ~/.config/hypr/scripts/wifi-menu.sh
+
+The eight scripts are executable and are managed by Home Manager.
+
+Hypridle
+~~~~~~~~
+Declaratively managed by:
+
+    home/hypridle.nix
+
+Hyprlock
+~~~~~~~~
+Declaratively managed by:
+
+    home/hyprlock.nix
+
+Its background wallpaper uses the Nix-managed Valerie wallpaper:
+
+    ~/.local/share/valerie/wallpapers/58.jpg
+
+Hyprpaper
+~~~~~~~~~
+Declaratively managed by:
+
+    home/config/hypr/hyprpaper.conf
+
+Wallpaper
+~~~~~~~~
+The wallpaper source is:
+
+    /etc/nixos/assets/58.jpg
+
+and it is installed declaratively as:
+
+    ~/.local/share/valerie/wallpapers/58.jpg
+
+Waybar
+~~~~~~
+Managed by:
+
+    home/config/waybar/
+        config.jsonc
+        style.css
+        waybar.nix
+
+Walker
+~~~~~~
+Managed by:
+
+    home/config/walker/config.toml
+    home/config/walker/themes/valerie/
+        layout.xml
+        item_desktopapplications.xml
+        item_runner.xml
+        style.css
+
+SwayNC
+~~~~~~
+Managed by:
+
+    home/config/swaync/config.json
+    home/config/swaync/style.css
+
+Kitty
+~~~~~
+Managed by:
+
+    home/config/kitty/kitty.conf
+
+The configuration contains the intentional Kitty settings rather than the
+large generated/default Kitty configuration.
+
+GTK
+~~~
+Managed by:
+
+    home/config/gtk/gtk.css
+
+GTK settings and themes are also declared through Home Manager. The active GTK
+font is Noto Sans.
+
+Nemo
+~~~~
+Nemo is installed declaratively. Nemo preferences are managed through
+Home Manager dconf.settings rather than through ~/.config/nemo files.
+
+The current default directory handler is:
+
+    nemo.desktop
+
+Icons / Luna Noir
+~~~~~~~~~~~~~~~~~
+The custom icon assets are managed from:
+
+    /etc/nixos/assets/Luna-Noir/
+
+including the lavender folder and desktop icon overrides.
+
+Cursor
+~~~~~~
+The Bibata-Modern-Ice cursor theme is declared through Nix/Home Manager and
+used by the active Hyprland configuration.
+
+Fonts
+~~~~~
+Fonts are declared in configuration.nix, including Noto Sans and the declared
+Nerd Font packages.
+
+Yazi
+~~~~
+Yazi configuration is managed from:
+
+    home/config/yazi/
+
+Fastfetch
+~~~~~~~~~
+Managed from:
+
+    home/config/fastfetch/
+
+Wlogout
+~~~~~~~
+Managed from:
+
+    home/config/wlogout/wlogout.nix
+
+Starship
+~~~~~~~~
+Managed from:
+
+    home/starship.toml
+
+Git / Git LFS / Delta
+~~~~~~~~~~~~~~~~~~~~~
+Git, Git LFS and Delta are declarative. Delta uses the current Home Manager
+options with Git integration explicitly enabled.
+
+
+3. SYSTEM-LEVEL DECLARATIVE COMPONENTS
+----------------------------------------
+configuration.nix owns the system-level components, including the relevant
+Hyprland, XWayland, graphics, asusd, Bluetooth/Blueman, PipeWire, WirePlumber,
+libinput, power-profiles-daemon, UPower, ReGreet, xdg-desktop-portal,
+Zsh/PAM, and font configuration.
+
+The generated systemd units post-boot.service and sleep-actions.service were
+inspected and are NixOS-generated power-management hooks. Their current hook
+commands are empty, so they contain no hidden custom manual behavior.
+
+
+4. ASUS GPU / POWER MANAGEMENT
+-------------------------------
+The ASUS mode commands are declaratively generated in:
+
+    home/programs/asus-modes.nix
+
+The scripts for GPU mode and power mode are created with Nix and installed
+through Home Manager.
+
+
+5. WRITABLE DECLARATIVE CONFIGURATION
+---------------------------------------
+Some applications need writable files rather than read-only Nix-store
+symlinks. These are still reproducible because Home Manager activation creates
+or installs them from the Nix configuration.
+
+EasyEffects
+~~~~~~~~~~~
+Source configuration:
+
+    home/config/easyeffects/db/
+        deepfilternetrc
+        easyeffectsrc
+        expanderrc
+        filterrc
+        rnnoiserc
+
+Home Manager activation step:
+
+    easyeffectsConfig
+
+These files are installed as real writable files under:
+
+    ~/.config/easyeffects/db/
+
+Runtime lock files are not managed by Nix.
+
+EasyEffects is started from Hyprland with:
+
+    easyeffects --gapplication-service
+
+The old autostart desktop file was removed to avoid duplicate startup.
+
+Minecraft Java 25 shim
+~~~~~~~~~~~~~~~~~~~~~~~
+The JDK itself is Nix-managed. The writable shim:
+
+    ~/.local/bin/minecraft-java25
+
+is created by the Home Manager activation step:
+
+    minecraftJavaShim
+
+This is intentional because Minecraft may attempt to modify its selected Java
+executable, so a writable wrapper is preferred over a direct Nix-store path.
+
+The obsolete ~/.local/bin/minecraft-java shim was removed.
+
+
+6. NWG-DISPLAYS: INTENTIONAL DYNAMIC EXCEPTION
+-----------------------------------------------
+nwg-displays remains responsible for hardware-dependent monitor state.
+
+Intentionally unmanaged by Home Manager:
+
+    ~/.config/hypr/monitors.lua
+    ~/.config/nwg-displays/
+
+This is deliberate because monitor output names and connected displays can
+change with GPU mode and attached HDMI hardware. The Nix configuration
+provides nwg-displays itself without hardcoding a monitor layout.
+
+The stale ~/.config/hypr/monitors.conf was removed after confirming it was no
+longer used by the active configuration.
+
+
+7. MUTABLE APPLICATION STATE THAT IS NOT CONFIGURATION
+--------------------------------------------------------
+The following kinds of data are intentionally left mutable and do not need to
+be recreated by Nix:
+
+    ~/.minecraft/
+    browser profiles
+    Discord / VS Code application state and caches
+    GitKraken state
+    zoxide database
+    shell history and completion cache
+    recent files
+    Qalculate rate data
+    Zathura bookmarks
+    dconf runtime database
+    application caches
+    runtime lock files
+
+A reproducible desktop does not mean cloning every database or cache.
+
+
+8. OBSOLETE CONFIGURATION REMOVED DURING MIGRATION
+----------------------------------------------------
+Removed old/temporary state included:
+
+    old Hyprland .conf fragments
+    old Hyprland backups
+    old Thunar / XFCE configuration
+    old Waybar temporary launch.sh
+    old duplicate EasyEffects autostart file
+    old manual configuration backups
+    old Kitty/Waybar backup files
+    obsolete ~/.local/bin/minecraft-java shim
+    stale ~/.config/hypr/monitors.conf
+
+The active file manager is Nemo.
+
+
+9. VERIFIED REPRODUCIBILITY CHECKS
+------------------------------------
+The following checks were performed successfully during the migration:
+
+    nix flake check /etc/nixos
+
+    nixos-rebuild dry-build --flake /etc/nixos#nixos
+
+Home Manager was also evaluated successfully as a normal user, including the
+managed configFile list, dataFile list, and activation entries.
+
+The final normal rebuild succeeded, and Home Manager reported:
+
+    Active: active (exited)
+    status=0/SUCCESS
+
+The activation log showed both special activation steps executing:
+
+    Activating easyeffectsConfig
+    Activating minecraftJavaShim
+
+Major configuration files were verified as Nix-store symlinks, including:
+
+    ~/.config/hypr/hyprland.lua
+    ~/.config/hypr/hyprpaper.conf
+    ~/.config/hypr/hyprlock.conf
+    ~/.config/kitty/kitty.conf
+    ~/.config/starship.toml
+    ~/.config/walker/config.toml
+    ~/.config/waybar/config.jsonc
+    ~/.config/waybar/style.css
+    ~/.config/swaync/config.json
+    ~/.config/swaync/style.css
+
+All eight Hyprland scripts were verified as Nix-store symlinks and executable.
+
+EasyEffects configuration files were verified as real writable files.
+The minecraft-java25 shim was verified as a real writable file.
+The nwg-displays monitors.lua file was verified to be present.
+
+
+10. FRESH-MACHINE BOUNDARY
+----------------------------
+On a genuinely new machine, the machine-specific installation layer still has
+to be established first. This includes things such as:
+
+    disk/partition setup
+    hardware-configuration.nix
+    bootloader setup
+    initial NixOS installation
+    machine/user setup as appropriate
+
+After the base NixOS installation is in place, the intended workflow is:
+
+    cd /etc/nixos
+    nixos-rebuild switch --flake /etc/nixos#nixos
+
+or the local convenience command:
+
+    rebuild
+
+The Valerie/Luna Noir desktop configuration should then be recreated without
+manual config copying, symlink creation, chmod commands, or manual service
+starts.
+
+
+11. LONG-TERM RECOMMENDATION
+-----------------------------
+The /etc/nixos tree is now effectively the source code for Valerie / Luna Noir.
+It is strongly recommended to place /etc/nixos under Git for history, diffs,
+rollback of your own edits, remote backup, and easier transport to another
+machine.
+
+Git is not required for Nix reproducibility itself.
+
+
+12. FINAL REPRODUCIBILITY STATEMENT
+-------------------------------------
+Valerie / Luna Noir is now declaratively configured so that its NixOS and
+Home Manager desktop configuration can be recreated from /etc/nixos with the
+normal NixOS rebuild flow, without the manual migration commands used during
+this setup phase.
+
+The intentional boundaries are:
+
+    1. Machine-specific NixOS installation/hardware setup.
+    2. nwg-displays hardware-dependent monitor state.
+    3. Mutable application/user data and runtime state.
+
+Everything else that defines the intentional Valerie / Luna Noir desktop
+configuration is represented in the NixOS/Home Manager source tree.

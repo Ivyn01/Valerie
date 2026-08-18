@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Luna Noir
+Comment=Luna Noir icon theme
+Inherits=Colloid-Dark
+Directories=places/scalable
+
+[places/scalable]
+Size=64
+Type=Scalable
+MinSize=16
+MaxSize=256

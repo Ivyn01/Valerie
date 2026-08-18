@@ -1,0 +1,139 @@
+/* ==========================
+   Valerie Design System
+   ========================== */
+
+@define-color bg #121212;
+@define-color surface #171717;
+@define-color surface2 #1D1D1D;
+
+@define-color text #ECECEC;
+@define-color muted #A0A0A0;
+
+@define-color accent #C4B5FD;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+}
+
+/* Notifications */
+
+.notification {
+    background: rgba(18,18,18,0.96);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 3px 10px;
+    border: 1px solid alpha(white,.06);
+    box-shadow: none;
+    border-left: 2px solid @accent;
+}
+
+.notification-content {
+    padding: 10px;
+}
+
+.notification-row {
+    margin: 0;
+    padding: 3px 10px;
+}
+
+.notification-background {
+    padding: 3px 10px;
+}
+
+.notification-default-action {
+    padding: 2px;
+}
+
+.image {
+    margin: 2px;
+}
+
+.summary {
+    color: @text;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.body {
+    color: @muted;
+    font-size: 14px;
+}
+
+/* Control Center */
+
+.control-center {
+    background: alpha(@bg,.95);
+    border-radius: 20px;
+    border: 1px solid alpha(white,.06);
+    padding: 18px;
+}
+
+.control-center .widget-title {
+    color: @text;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.control-center .widget-title button {
+    background: @accent;
+    color: #121212;
+    border-radius: 10px;
+}
+
+.control-center .widget-dnd {
+    color: @text;
+}
+
+.widget-title {
+    letter-spacing: .5px;
+}
+
+
+/* Smaller icons for notifications */
+
+.notification .image {
+    min-width: 32px;
+    min-height: 32px;
+    margin: 4px 8px 4px 4px;
+}
+
+.notification .image image {
+    -gtk-icon-size: 32px;
+}
+
+
+progressbar,
+progress {
+    min-height: 4px;
+}
+
+progressbar trough {
+    min-height: 4px;
+}
+
+progressbar progress {
+    min-height: 4px;
+}
+
+.notification-content {
+    padding: 6px;
+}
+
+.notification {
+    padding: 4px;
+}
+
+/* Volume / Brightness progress bar */
+
+progressbar trough {
+    background: #2A2A2A;
+    border-radius: 999px;
+    min-height: 4px;
+}
+
+progressbar progress {
+    background: #C4B5FD;
+    border-radius: 999px;
+    min-height: 4px;
+}

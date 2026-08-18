@@ -1,0 +1,19 @@
+# Temporary / backup files
+*.bak
+*.save
+*~
+*.tmp
+
+# Nix build results
+result
+result-*
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+
+# Secrets / local-only files
+.env
+.env.*
+*.secret
+*.secrets

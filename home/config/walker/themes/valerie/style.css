@@ -1,0 +1,325 @@
+/* ============================================================
+ * Valerie — Walker
+ * Luna Noir
+ * ============================================================ */
+
+
+/* ============================================================
+ * Colors
+ * ============================================================ */
+
+@define-color window_bg_color #111114;
+@define-color surface_color #18181C;
+@define-color surface_hover #211F29;
+
+@define-color border_color #2C2935;
+@define-color border_accent #4B4560;
+
+@define-color foreground_color #F2F0F5;
+@define-color muted_color #92909A;
+
+@define-color accent_color #C4B5FD;
+@define-color accent_soft #A78BFA;
+
+
+/* ============================================================
+ * Reset
+ * ============================================================ */
+
+* {
+    all: unset;
+}
+
+
+/* ============================================================
+ * Main Window
+ * ============================================================ */
+
+.box-wrapper {
+    background: #101014;
+
+    border: 1px solid rgba(196, 181, 253, 0.20);
+    border-radius: 16px;
+
+    padding: 14px 14px 6px 14px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.50);
+}
+
+/* ============================================================
+ * Search
+ * ============================================================ */
+
+.search-container {
+    background: #17171C;
+
+    border: 1px solid rgba(196, 181, 253, 0.16);
+    border-radius: 11px;
+
+    padding: 2px;
+}
+
+.input {
+    background: transparent;
+
+    color: #F2F0F5;
+    caret-color: #C4B5FD;
+
+    padding: 10px 12px;
+
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.input placeholder {
+    color: #92909A;
+    opacity: 0.65;
+}
+
+.input:focus {
+    color: #F2F0F5;
+}
+
+/* ============================================================
+ * Results
+ * ============================================================ */
+
+.content-container {
+    min-height: 0;
+    margin-top: 6px;
+}
+
+.list {
+    color: @foreground_color;
+}
+
+
+/* ============================================================
+ * Application Items
+ * ============================================================ */
+
+.item-box {
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    padding: 5px 10px;
+    margin: 1px 0;
+}
+
+child:hover .item-box {
+    background: @surface_hover;
+}
+
+child:selected .item-box {
+    background: rgba(196, 181, 253, 0.12);
+
+    border: 1px solid rgba(196, 181, 253, 0.32);
+}
+
+/* ============================================================
+ * Application Text
+ * ============================================================ */
+
+.item-text {
+    color: @foreground_color;
+
+    font-family: Sans;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.item-subtext {
+    color: @muted_color;
+
+    font-family: Sans;
+    font-size: 12px;
+    font-weight: 400;
+
+    opacity: 0.78;
+}
+
+
+/* Selected item */
+
+child:selected .item-text {
+    color: #F5F1FF;
+    font-weight: 600;
+}
+
+child:selected .item-subtext {
+    color: #B8AED0;
+    opacity: 0.9;
+}
+
+/* Search */
+
+.input {
+    background: transparent;
+
+    color: @foreground_color;
+    caret-color: @accent_color;
+
+    padding: 10px 12px;
+
+    font-family: Sans;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.input placeholder {
+    color: @muted_color;
+    opacity: 0.75;
+}
+
+.input:focus {
+    color: @foreground_color;
+}
+
+/* ============================================================
+ * Icons
+ *
+ * Icons are intentionally disabled for Valerie.
+ * ============================================================ */
+
+.item-image,
+.item-image-text {
+    opacity: 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+.item-image {
+    -gtk-icon-size: 1px;
+    opacity: 0;
+}
+
+.item-image-text {
+    font-size: 0px;
+}
+
+
+/* ============================================================
+ * Quick Activation
+ *
+ * Hidden because Valerie does not use F-key indicators.
+ * ============================================================ */
+
+.item-quick-activation {
+    opacity: 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+ * Placeholder / Elephant
+ * ============================================================ */
+
+.placeholder,
+.elephant-hint {
+    color: @muted_color;
+
+    opacity: 0.7;
+}
+
+
+/* ============================================================
+ * Keybinds
+ *
+ * Walker requires these widgets but Valerie doesn't display them.
+ * ============================================================ */
+
+.keybinds {
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+
+    opacity: 0;
+}
+
+
+/* ============================================================
+ * Preview
+ * ============================================================ */
+
+.preview {
+    background: @surface_color;
+
+    border: 1px solid @border_color;
+    border-radius: 10px;
+
+    padding: 10px;
+
+    color: @foreground_color;
+}
+
+
+/* ============================================================
+ * Errors
+ * ============================================================ */
+
+.error {
+    background: #2A1A1A;
+
+    color: @foreground_color;
+
+    border: 1px solid #4A2929;
+    border-radius: 8px;
+
+    padding: 10px;
+}
+
+
+/* ============================================================
+ * Scrollbar
+ * ============================================================ */
+
+scrollbar {
+    opacity: 0;
+}
+
+.scroll {
+    min-height: 0;
+}
+
+/* ============================================================
+ * Runner command indicator
+ * ============================================================ */
+
+.command-prefix {
+    color: @accent_soft;
+
+    font-family: Sans;
+    font-size: 13px;
+    font-weight: 600;
+
+    min-width: 14px;
+}
+
+/* Show emoji/symbol results, while keeping application icons hidden */
+
+label.item-image {
+    opacity: 1;
+
+    min-width: 18px;
+    min-height: 18px;
+
+    margin-right: 8px;
+    padding: 0;
+
+    font-size: 18px;
+}

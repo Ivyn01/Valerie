@@ -1,0 +1,274 @@
+/* ============================================================
+ * Valerie / Luna Noir
+ * GTK 3
+ * ============================================================ */
+
+
+/* ------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------ */
+
+window,
+.background {
+    background-color: #0B0B0F;
+    color: #F2F0F5;
+}
+
+.view,
+iconview {
+    background-color: #0B0B0F;
+    color: #F2F0F5;
+}
+
+/* ------------------------------------------------------------
+ * Main containers
+ * ------------------------------------------------------------ */
+
+frame,
+.sidebar,
+.thunar {
+    background-color: #111114;
+    color: #F2F0F5;
+}
+
+/* ------------------------------------------------------------
+ * Sidebar
+ * ------------------------------------------------------------ */
+
+.sidebar {
+    background-color: #111114;
+
+    border-right: 1px solid #2C2935;
+}
+
+.sidebar row {
+    color: #92909A;
+    border-radius: 8px;
+}
+
+.sidebar row:hover {
+    background-color: #211F29;
+    color: #F2F0F5;
+}
+
+.sidebar row:selected {
+    background-color: rgba(196, 181, 253, 0.12);
+    color: #C4B5FD;
+}
+
+/* ------------------------------------------------------------
+ * Toolbar
+ * ------------------------------------------------------------ */
+
+toolbar {
+    background-color: #111114;
+
+    border-bottom: 1px solid #2C2935;
+    box-shadow: none;
+}
+
+toolbar button {
+    background-color: transparent;
+    color: #92909A;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+toolbar button:hover {
+    background-color: #211F29;
+    color: #C4B5FD;
+
+    border-color: #2C2935;
+}
+
+toolbar button:checked {
+    background-color: #18181C;
+    color: #C4B5FD;
+
+    border-color: #4B4560;
+}
+
+/* ------------------------------------------------------------
+ * Location / path bar
+ * ------------------------------------------------------------ */
+
+entry,
+.path-bar,
+.path-bar button {
+    background-color: #18181C;
+    color: #F2F0F5;
+
+    border: 1px solid #2C2935;
+    border-radius: 8px;
+}
+
+entry:focus {
+    border-color: #C4B5FD;
+    box-shadow: none;
+}
+
+/* ------------------------------------------------------------
+ * File view
+ * ------------------------------------------------------------ */
+
+.view {
+    color: #F2F0F5;
+}
+
+.view:hover {
+    background-color: #211F29;
+}
+
+.view:selected {
+    background-color: rgba(196, 181, 253, 0.14);
+    color: #F5F1FF;
+}
+
+/* ------------------------------------------------------------
+ * Labels
+ * ------------------------------------------------------------ */
+
+label {
+    color: #F2F0F5;
+}
+
+/* ------------------------------------------------------------
+ * Menus
+ * ------------------------------------------------------------ */
+
+menu,
+.menu {
+    background-color: #111114;
+    color: #F2F0F5;
+
+    border: 1px solid #2C2935;
+}
+
+menu menuitem {
+    border-radius: 6px;
+}
+
+menu menuitem:hover {
+    background-color: #211F29;
+    color: #C4B5FD;
+}
+
+/* ------------------------------------------------------------
+ * Scrollbars
+ * ------------------------------------------------------------ */
+
+scrollbar slider {
+    background-color: #4B4560;
+    border-radius: 10px;
+}
+
+scrollbar slider:hover {
+    background-color: #A78BFA;
+}
+
+/* ============================================================
+ * Valerie — Thunar minimal UI
+ * ============================================================ */
+
+menubar {
+    background: #0B0B0F;
+    color: #92909A;
+    border: none;
+}
+
+menubar > menuitem {
+    background: transparent;
+    color: #92909A;
+    padding: 5px 8px;
+}
+
+menubar > menuitem:hover {
+    background: #18181C;
+    color: #C4B5FD;
+}
+
+toolbar {
+    background: #0B0B0F;
+    border: none;
+    padding: 4px 6px;
+}
+
+toolbar button {
+    background: transparent;
+    color: #92909A;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 5px;
+}
+
+toolbar button:hover {
+    background: #18181C;
+    color: #C4B5FD;
+    border-color: #2C2935;
+}
+
+toolbar button:checked {
+    background: #18181C;
+    color: #C4B5FD;
+    border-color: #4B4560;
+}
+
+statusbar {
+    background: #0B0B0F;
+    color: #92909A;
+    border-top: 1px solid #2C2935;
+}
+
+.sidebar {
+    background: #111114;
+    color: #F2F0F5;
+    border-right: 1px solid #2C2935;
+}
+
+.sidebar row {
+    background: transparent;
+    color: #92909A;
+    border-radius: 6px;
+}
+
+.sidebar row:hover {
+    background: #211F29;
+    color: #F2F0F5;
+}
+
+.sidebar row:selected {
+    background: rgba(196, 181, 253, 0.10);
+    color: #C4B5FD;
+}
+
+entry {
+    background: #18181C;
+    color: #F2F0F5;
+    border: 1px solid #2C2935;
+    border-radius: 7px;
+}
+
+entry:focus {
+    border-color: #C4B5FD;
+}
+
+.view {
+    background: #0B0B0F;
+    color: #F2F0F5;
+}
+
+.view:selected {
+    background: rgba(196, 181, 253, 0.14);
+    color: #F5F1FF;
+}
+
+.view:hover {
+    background: rgba(33, 31, 41, 0.8);
+}
+
+tooltip {
+    background: #18181C;
+    color: #F2F0F5;
+    border: 1px solid #2C2935;
+}

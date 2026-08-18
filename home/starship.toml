@@ -1,0 +1,56 @@
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$nix_shell\
+$nodejs\
+$python\
+$line_break\
+$character
+"""
+
+[directory]
+style = "bold #C4B5FD"
+truncate_to_repo = false
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "#9A9A9A"
+
+[git_status]
+style = "#9A9A9A"
+
+[nix_shell]
+symbol = " "
+style = "#C4B5FD"
+
+[nodejs]
+symbol = " "
+style = "#9A9A9A"
+
+[python]
+symbol = " "
+style = "#9A9A9A"
+
+[character]
+success_symbol = "[❯](bold #C4B5FD)"
+error_symbol = "[❯](bold #D6A5A5)"
+vimcmd_symbol = "[❮](bold #C4B5FD)"
+
+[hostname]
+disabled = true
+
+[username]
+disabled = true
+
+[package]
+disabled = true
+
+[time]
+disabled = true
+
+[cmd_duration]
+disabled = true

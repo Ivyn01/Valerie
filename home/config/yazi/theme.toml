@@ -1,0 +1,128 @@
+[app]
+overall = { bg = "#0B0B0F" }
+
+[mgr]
+cwd = { fg = "#C4B5FD", bold = true }
+
+hovered = { fg = "#0B0B0F", bg = "#F2F0F5", bold = true }
+
+find_keyword = { fg = "#0B0B0F", bg = "#C4B5FD", bold = true }
+find_position = { fg = "#A78BFA", bold = true }
+
+symlink_target = { fg = "#92909A", italic = true }
+
+marker_copied = { fg = "#C4B5FD", bg = "#211F29" }
+marker_cut = { fg = "#A78BFA", bg = "#211F29" }
+marker_marked = { fg = "#C4B5FD", bg = "#2C2935" }
+marker_selected = { fg = "#0B0B0F", bg = "#F2F0F5", bold = true }
+
+count_copied = { fg = "#C4B5FD", bold = true }
+count_cut = { fg = "#A78BFA", bold = true }
+count_selected = { fg = "#0B0B0F", bg = "#F2F0F5", bold = true }
+
+border_symbol = "│"
+border_style = { fg = "#2C2935" }
+
+[indicator]
+parent = { fg = "#4B4560" }
+current = { fg = "#F2F0F5" }
+preview = { fg = "#A78BFA" }
+
+[tabs]
+active = { fg = "#0B0B0F", bg = "#C4B5FD", bold = true }
+inactive = { fg = "#92909A", bg = "#111114" }
+
+[mode]
+normal_main = { fg = "#0B0B0F", bg = "#C4B5FD", bold = true }
+normal_alt = { fg = "#C4B5FD", bg = "#111114" }
+
+select_main = { fg = "#0B0B0F", bg = "#A78BFA", bold = true }
+select_alt = { fg = "#A78BFA", bg = "#111114" }
+
+unset_main = { fg = "#0B0B0F", bg = "#92909A", bold = true }
+unset_alt = { fg = "#92909A", bg = "#111114" }
+
+[status]
+overall = { fg = "#F2F0F5", bg = "#111114" }
+
+sep_left = { open = "", close = " " }
+sep_right = { open = " ", close = "" }
+
+perm_type = { fg = "#92909A" }
+perm_read = { fg = "#F2F0F5" }
+perm_write = { fg = "#C4B5FD" }
+perm_exec = { fg = "#A78BFA" }
+perm_sep = { fg = "#2C2935" }
+
+progress_label = { fg = "#F2F0F5" }
+progress_normal = { fg = "#C4B5FD" }
+progress_error = { fg = "#A78BFA" }
+
+[input]
+border = { fg = "#2C2935" }
+title = { fg = "#C4B5FD", bold = true }
+value = { fg = "#F2F0F5" }
+selected = { fg = "#0B0B0F", bg = "#F2F0F5" }
+
+[pick]
+border = { fg = "#2C2935" }
+active = { fg = "#0B0B0F", bg = "#F2F0F5" }
+inactive = { fg = "#F2F0F5" }
+
+[which]
+cols = 2
+mask = { bg = "#0B0B0F" }
+cand = { fg = "#C4B5FD", bold = true }
+rest = { fg = "#92909A" }
+desc = { fg = "#F2F0F5" }
+separator = " → "
+separator_style = { fg = "#2C2935" }
+
+[notify]
+title_info = { fg = "#C4B5FD", bold = true }
+title_warn = { fg = "#A78BFA", bold = true }
+title_error = { fg = "#F2F0F5", bg = "#2C2935", bold = true }
+
+[cmp]
+border = { fg = "#2C2935" }
+active = { fg = "#0B0B0F", bg = "#F2F0F5" }
+inactive = { fg = "#F2F0F5" }
+icon_file = "󰈙"
+icon_folder = "󰉋"
+icon_command = "󰘳"
+
+[tasks]
+border = { fg = "#2C2935" }
+title = { fg = "#C4B5FD", bold = true }
+hovered = { fg = "#0B0B0F", bg = "#F2F0F5" }
+
+[confirm]
+border = { fg = "#2C2935" }
+title = { fg = "#C4B5FD", bold = true }
+body = { fg = "#F2F0F5" }
+list = { fg = "#92909A" }
+btn_yes = { fg = "#0B0B0F", bg = "#C4B5FD", bold = true }
+btn_no = { fg = "#F2F0F5", bg = "#211F29" }
+btn_labels = ["Yes", "No"]
+
+[spot]
+border = { fg = "#2C2935" }
+title = { fg = "#C4B5FD", bold = true }
+tbl_col = { fg = "#C4B5FD", bold = true }
+tbl_cell = { fg = "#F2F0F5" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#C4B5FD" },
+  { mime = "video/*", fg = "#A78BFA" },
+  { mime = "audio/*", fg = "#A78BFA" },
+  { mime = "application/pdf", fg = "#C4B5FD" },
+  { mime = "application/json", fg = "#F2F0F5" },
+  { mime = "text/*", fg = "#F2F0F5" },
+  { url = "*/", fg = "#C4B5FD" }
+]
+
+[icon]
+prepend_conds = [
+  { if = "dir", text = "󰉋", fg = "#C4B5FD" }
+]

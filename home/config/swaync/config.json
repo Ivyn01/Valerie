@@ -1,0 +1,58 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+
+  "ignore-gtk-theme": true,
+
+  "positionX": "right",
+  "positionY": "top",
+
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+
+  "cssPriority": "user",
+
+  "notification-window-width": 390,
+
+  "control-center-width": 390,
+  "control-center-height": 650,
+
+  "timeout": 6,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+
+  "fit-to-screen": true,
+
+  "notification-grouping": true,
+
+  "relative-timestamps": true,
+
+  "transition-time": 220,
+
+  "hide-on-action": true,
+  "hide-on-clear": false,
+
+  "keyboard-shortcuts": true,
+
+  "widgets": [
+    "title",
+    "dnd",
+    "notifications"
+  ],
+
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+
+    "notifications": {
+      "vexpand": true
+    }
+  }
+}

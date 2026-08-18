@@ -1,0 +1,316 @@
+/* ============================================================
+ * Valerie / Luna Noir — ReGreet
+ * ============================================================ */
+
+
+/* ------------------------------------------------------------
+ * Global
+ * ------------------------------------------------------------ */
+
+* {
+    font-family: "JetBrains Mono";
+}
+
+
+/* ------------------------------------------------------------
+ * Main window
+ * ------------------------------------------------------------ */
+
+window {
+    background: #0B0B0F;
+    color: #F2F0F5;
+}
+
+
+/* ------------------------------------------------------------
+ * Main login panel
+ * ------------------------------------------------------------ */
+
+frame.background {
+    background: rgba(17, 17, 20, 0.96);
+
+    border: 1px solid #2C2935;
+    border-radius: 14px;
+
+    box-shadow: none;
+    padding: 20px;
+}
+
+
+/* ------------------------------------------------------------
+ * Welcome message
+ * ------------------------------------------------------------ */
+
+frame.background.top {
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    padding: 0;
+}
+
+frame.background.top label {
+    color: #C4B5FD;
+
+    font-family: "JetBrains Mono";
+    font-size: 32px;
+    font-weight: 600;
+    margin-top: 8px;
+    margin-bottom: 18px;
+}
+
+
+/* ------------------------------------------------------------
+ * Labels
+ * ------------------------------------------------------------ */
+
+label {
+    color: #F2F0F5;
+}
+
+grid.horizontal label {
+    color: #92909A;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ------------------------------------------------------------
+ * User / Session selectors
+ * ------------------------------------------------------------ */
+
+combobox {
+    color: #F2F0F5;
+}
+
+combobox button {
+    background: #18181C;
+
+    color: #F2F0F5;
+
+    border: 1px solid #2C2935;
+    border-radius: 8px;
+
+    box-shadow: none;
+}
+
+combobox button:hover {
+    background: #211F29;
+    border-color: #4B4560;
+}
+
+combobox button:focus {
+    border-color: #C4B5FD;
+    box-shadow: 0 0 0 1px #C4B5FD;
+}
+
+
+/* ------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------ */
+
+button {
+    font-family: "JetBrains Mono";
+
+    color: #F2F0F5;
+
+    background: #18181C;
+
+    border: 1px solid #2C2935;
+    border-radius: 8px;
+
+    box-shadow: none;
+}
+
+button:hover {
+    background: #211F29;
+    border-color: #4B4560;
+}
+
+button:focus {
+    border-color: #C4B5FD;
+}
+
+
+/* ------------------------------------------------------------
+ * Login button
+ * ------------------------------------------------------------ */
+
+button.suggested-action {
+    background: #C4B5FD;
+    color: #000000;
+
+    border: 1px solid #C4B5FD;
+    border-radius: 8px;
+
+    font-weight: 600;
+}
+
+button.suggested-action label {
+    color: #000000;
+}
+
+button.suggested-action:hover {
+    background: #A78BFA;
+    border-color: #A78BFA;
+    color: #0B0B0F;
+}
+
+
+/* ------------------------------------------------------------
+ * Bottom controls
+ * ------------------------------------------------------------ */
+
+/* ------------------------------------------------------------
+ * Bottom controls
+ * ------------------------------------------------------------ */
+
+box.bottom.vertical {
+    background: transparent;
+}
+
+box.bottom.vertical frame {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+
+/* Separator */
+
+/*box.bottom.vertical frame {*/
+/*    border-top: 1px solid #C4B5FD;*/
+/*}*/
+
+
+/* Reboot / Power Off */
+
+button.destructive-action.text-button {
+    background: transparent;
+
+    color: #6F6D76;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    box-shadow: none;
+
+    font-size: 12px;
+}
+
+button.destructive-action.text-button:hover {
+    background: #18181C;
+
+    color: #C4B5FD;
+
+    border-color: #2C2935;
+}
+
+/* ------------------------------------------------------------
+ * Info bar
+ * ------------------------------------------------------------ */
+
+infobar.info {
+    background: #18181C;
+
+    color: #92909A;
+
+    border: 1px solid #2C2935;
+    border-radius: 8px;
+}
+
+
+/* ------------------------------------------------------------
+ * Selection / menus
+ * ------------------------------------------------------------ */
+
+popover,
+menu {
+    background: #111114;
+
+    color: #F2F0F5;
+
+    border: 1px solid #2C2935;
+    border-radius: 10px;
+}
+
+popover modelbutton:hover,
+menuitem:hover {
+    background: #211F29;
+}
+
+
+/* ------------------------------------------------------------
+ * Scrollbars
+ * ------------------------------------------------------------ */
+
+scrollbar slider {
+    background: #4B4560;
+    border-radius: 10px;
+}
+
+scrollbar slider:hover {
+    background: #A78BFA;
+}
+
+/* ------------------------------------------------------------
+ * Clock
+ * ------------------------------------------------------------ */
+
+#clock {
+    color: #C4B5FD;
+
+    font-family: "JetBrains Mono";
+    font-size: 32px;
+    font-weight: 600;
+
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+frame.background.top {
+    margin-top: 30px;
+}
+
+/* ------------------------------------------------------------
+ * Edit buttons
+ * ------------------------------------------------------------ */
+
+button.image-button {
+    background: transparent;
+
+    color: #6F6D76;
+
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+button.image-button:hover {
+    background: #18181C;
+
+    color: #C4B5FD;
+
+    border-color: #2C2935;
+}
+
+/* ================================
+   VALERIE TITLE
+   ================================ */
+
+frame.background > grid.horizontal > label:first-child {
+    color: #C4B5FD;
+    font-family: "JetBrains Mono";
+    font-size: 30px;
+    font-weight: 600;
+}
+
+
+/* ================================
+   SEPARATOR
+   ================================ */
+
+window > overlay > box.bottom.vertical > frame > infobar.info {
+    border-bottom-color: #C4B5FD;
+}
